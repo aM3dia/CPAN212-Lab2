@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const port = 3000;
+const PORT = process.env.PORT || 3000;
 
 // middleware to parse JSON bodies
 app.use(express.json());
@@ -127,6 +127,6 @@ app.get('/delay', async (req, res) => {
 
 // Start the server
 app.listen(port, async () => {
-    console.log(`Server is running at http://localhost:${port}`);
+    console.log(`Server is running on ${port}`);
     console.log('Available endpoints: /callback, /promise, /async, /file, /chain, /delay');
 });
